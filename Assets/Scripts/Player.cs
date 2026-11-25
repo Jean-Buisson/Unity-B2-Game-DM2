@@ -6,6 +6,7 @@ public class Player : MonoBehaviour
     InputAction moveAction;
     InputAction runAction;
     public float moveSpeed = 1.0f;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
