@@ -65,7 +65,7 @@ public class Player : MonoBehaviour
     {
         if (shootAction.IsPressed())
         {
-            Instantiate(shoot);
+            Instantiate(shoot);//test
         }
     }
 }
