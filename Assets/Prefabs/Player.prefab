@@ -11,8 +11,9 @@ GameObject:
   - component: {fileID: 6780289111143876453}
   - component: {fileID: 7182571963854171375}
   - component: {fileID: 4859537743402416253}
+  - component: {fileID: 7852311683132292285}
   m_Layer: 0
-  m_Name: maxresdefault (3)_0
+  m_Name: Player
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -105,3 +106,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
   moveSpeed: 1
+  speed: 1
+  PlayerRB: {fileID: 0}
+--- !u!114 &7852311683132292285
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4424449944036346772}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab3901821c9422147bc65021cf68d7f8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HP
+  hp: 2
+  isPlayer: 1
+  hitSound: {fileID: 0}

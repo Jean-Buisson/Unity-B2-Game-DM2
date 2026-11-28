@@ -21,7 +21,7 @@ public class Player : MonoBehaviour
     }
     void Update()
     {
-
+        SprintInput();
     }
     void MovementInput()
     {
@@ -47,5 +47,16 @@ public class Player : MonoBehaviour
         Debug.Log(PlayerRB.position);
         PlayerRB.MovePosition(PlayerRB.position + input * (speed * Time.fixedDeltaTime));
 
+    }
+    void SprintInput()
+    {
+        if (runAction.IsPressed())
+        {
+            speed = 2f;
+        }
+        else
+        {
+            speed = 1f;
+        }
     }
 }
