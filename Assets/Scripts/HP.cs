@@ -1,25 +1,25 @@
-using TMPro.EditorUtilities;
 using UnityEngine;
 
 public class HP : MonoBehaviour
 {
+    private UIManager UIManager;
     public int hp = 2;
-    private UIManager uimanager = null;
+    
     public bool isPlayer = false;
     public int maxHp = 2;
     public AudioClip hitSound = null;
     private AudioSource audioSource = null;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    public void TakeDamage(int amount)
+    public void TakeDamage(int damage)
     {
-        hp -= amount;
+        hp -= damage;
 
         if (hp <= 0)
         {
             if (isPlayer)
             {
                 float healthRatio = hp / maxHp;
-                uimanager.SetPlayerHealth(healthRatio);
+                UIManager.SetPlayerHealth(healthRatio);
                 audioSource.PlayOneShot(hitSound);
 
             }

@@ -5,15 +5,18 @@ public class Player : MonoBehaviour
 {
     InputAction moveAction;
     InputAction runAction;
+    InputAction shootAction;
     public float moveSpeed = 1.0f;
     public float speed = 1.0f;
     public Rigidbody2D PlayerRB = null;
+    [SerializeField] private GameObject shoot;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         moveAction = InputSystem.actions.FindAction("Move");
         runAction = InputSystem.actions.FindAction("Sprint");
+        shootAction = InputSystem.actions.FindAction("Attack");
     }
     private void FixedUpdate()
     {
@@ -22,6 +25,7 @@ public class Player : MonoBehaviour
     void Update()
     {
         SprintInput();
+        ShootInput();
     }
     void MovementInput()
     {
@@ -43,8 +47,6 @@ public class Player : MonoBehaviour
         {
             input.y = -1;
         }
-        Debug.Log(input);
-        Debug.Log(PlayerRB.position);
         PlayerRB.MovePosition(PlayerRB.position + input * (speed * Time.fixedDeltaTime));
 
     }
@@ -57,6 +59,13 @@ public class Player : MonoBehaviour
         else
         {
             speed = 1f;
+        }
+    }
+    void ShootInput()
+    {
+        if (shootAction.IsPressed())
+        {
+            Instantiate(shoot);
         }
     }
 }
