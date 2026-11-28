@@ -65,7 +65,7 @@ public class Player : MonoBehaviour
     {
         if (shootAction.IsPressed())
         {
-            Instantiate(shoot);//test
+            Instantiate(shoot, GetComponent<Rigidbody2D>().position , Quaternion.identity);
         }
     }
 }
