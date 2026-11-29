@@ -71,11 +71,11 @@ public class Player : MonoBehaviour
     {
         if (runAction.IsPressed())
         {
-            speed = 2f;
+            speed = 6f;
         }
         else
         {
-            speed = 1f;
+            speed = 4f;
         }
     }
     void ShootInput()
