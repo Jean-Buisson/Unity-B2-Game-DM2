@@ -9,7 +9,6 @@ public class HP : MonoBehaviour
     public int maxHp = 2;
     public AudioClip hitSound = null;
     private AudioSource audioSource = null;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     public void TakeDamage(int damage)
     {
         hp -= damage;
@@ -18,10 +17,7 @@ public class HP : MonoBehaviour
         {
             if (isPlayer)
             {
-                float healthRatio = hp / maxHp;
-                UIManager.SetPlayerHealth(healthRatio);
                 audioSource.PlayOneShot(hitSound);
-
             }
             else
             {

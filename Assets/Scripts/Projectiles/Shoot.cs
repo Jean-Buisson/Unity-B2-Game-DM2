@@ -3,16 +3,17 @@ using UnityEngine.Windows;
 
 public class Shoot : MonoBehaviour
 {
-    private Vector2 input;
-    public Rigidbody2D bulletRB ;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public Vector2 input;
+    private Rigidbody2D bulletRB;
+    public GameObject Player;
+
     void Start()
     {
         bulletRB = GetComponent<Rigidbody2D>();
     }
 
     // Update is called once per frame
-    void Update()
+    void FixedUpdate()
     {
         bulletRB.MovePosition(bulletRB.position + input * (1 * Time.fixedDeltaTime));
     }

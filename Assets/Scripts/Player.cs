@@ -6,10 +6,22 @@ public class Player : MonoBehaviour
     InputAction moveAction;
     InputAction runAction;
     InputAction shootAction;
+    InputAction slashAction;
     public float moveSpeed = 1.0f;
     public float speed = 1.0f;
+
     public Rigidbody2D PlayerRB = null;
-    [SerializeField] private GameObject shoot;
+    //private Health playerHealth = null;
+    public int damage = 1;
+    [SerializeField] private GameObject shootUp;
+    [SerializeField] private GameObject shootDown;
+    [SerializeField] private GameObject shootLeft;
+    [SerializeField] private GameObject shootRight;
+    [SerializeField] private GameObject shootUpRight;
+    [SerializeField] private GameObject shootUpLeft;
+    [SerializeField] private GameObject shootDownRight;
+    [SerializeField] private GameObject shootDownLeft;
+    private Vector2 lastMovement;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -21,34 +33,39 @@ public class Player : MonoBehaviour
     private void FixedUpdate()
     {
         MovementInput();
+
     }
     void Update()
     {
         SprintInput();
         ShootInput();
+        
     }
-    void MovementInput()
+    public void MovementInput()
     {
         Vector2 moveValue = moveAction.ReadValue<Vector2>();
-        Vector2 input = new Vector3();
+        Vector2 direction = new Vector3();
         if (moveValue.x > 0)
         {
-            input.x = 1;
+            direction.x = 1;
         }
         if (moveValue.x < 0)
         {
-            input.x = -1;
+            direction.x = -1;
         }
         if (moveValue.y > 0)
         {
-            input.y = 1;
+            direction.y = 1;
         }
         if (moveValue.y < 0)
         {
-            input.y = -1;
+            direction.y = -1;
         }
-        PlayerRB.MovePosition(PlayerRB.position + input * (speed * Time.fixedDeltaTime));
-
+        PlayerRB.MovePosition(PlayerRB.position + direction * (speed * Time.fixedDeltaTime));
+        if (direction != Vector2.zero)
+        {
+            lastMovement = direction;
+        }
     }
     void SprintInput()
     {
@@ -65,7 +82,29 @@ public class Player : MonoBehaviour
     {
         if (shootAction.IsPressed())
         {
-            Instantiate(shoot, GetComponent<Rigidbody2D>().position , Quaternion.identity);
+            if (lastMovement == new Vector2(0, -1))
+                Instantiate(shootDown, GetComponent<Rigidbody2D>().position, Quaternion.identity);
+
+            if (lastMovement == new Vector2(0, 1))
+                Instantiate(shootUp, GetComponent<Rigidbody2D>().position, Quaternion.identity);
+
+            if (lastMovement == new Vector2(1, 0))
+                Instantiate(shootRight, GetComponent<Rigidbody2D>().position, Quaternion.identity);
+
+            if (lastMovement == new Vector2(-1, 0))
+                Instantiate(shootLeft, GetComponent<Rigidbody2D>().position, Quaternion.identity);
+
+            if (lastMovement == new Vector2(1, 1))
+                Instantiate(shootUpRight, GetComponent<Rigidbody2D>().position, Quaternion.identity);
+
+            if (lastMovement == new Vector2(-1, 1))
+                Instantiate(shootUpLeft, GetComponent<Rigidbody2D>().position, Quaternion.identity);
+
+            if (lastMovement == new Vector2(1, -1))
+                Instantiate(shootDownRight, GetComponent<Rigidbody2D>().position, Quaternion.identity);
+
+            if (lastMovement == new Vector2(-1, -1))
+                Instantiate(shootDownLeft, GetComponent<Rigidbody2D>().position, Quaternion.identity);
         }
     }
 }
