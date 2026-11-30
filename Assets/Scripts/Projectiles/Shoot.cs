@@ -29,7 +29,7 @@ public class Shoot : MonoBehaviour
             // playerHealth = player.GetComponent<Health>();
             //playerHealth.TakeDamage(damage);
             //Puis on detruit l'ennemi
-            Destroy(gameObject);
+            Destroy(this);
         }
     }
 }
