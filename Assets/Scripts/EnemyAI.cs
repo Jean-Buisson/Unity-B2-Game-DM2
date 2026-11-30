@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class Enemy : MonoBehaviour
@@ -27,10 +28,13 @@ public class Enemy : MonoBehaviour
         //On vérifie si on entre en collision anvec le joueur
         if (collision.gameObject == player.gameObject)
         {
-            //Si oui, onlui retire des point de vie
-           // playerHealth = player.GetComponent<Health>();
-            //playerHealth.TakeDamage(damage);
-            //Puis on detruit l'ennemi
+            HP playerHealth = player.GetComponent<HP>();
+            playerHealth.TakeDamage(damage);
+            Destroy(gameObject);
+        }
+        else if (collision.gameObject.tag == "bullet")
+        {
+            Destroy(collision.gameObject);
             Destroy(gameObject);
         }
     }

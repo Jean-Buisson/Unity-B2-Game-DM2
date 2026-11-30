@@ -22,6 +22,7 @@ public class Player : MonoBehaviour
     [SerializeField] private GameObject shootDownRight;
     [SerializeField] private GameObject shootDownLeft;
     private Vector2 lastMovement;
+    private float shootCD;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -80,7 +81,7 @@ public class Player : MonoBehaviour
     }
     void ShootInput()
     {
-        if (shootAction.IsPressed())
+        if (shootAction.IsPressed() && (shootCD <= 0))
         {
             if (lastMovement == new Vector2(0, -1))
                 Instantiate(shootDown, GetComponent<Rigidbody2D>().position, Quaternion.identity);
@@ -105,6 +106,8 @@ public class Player : MonoBehaviour
 
             if (lastMovement == new Vector2(-1, -1))
                 Instantiate(shootDownLeft, GetComponent<Rigidbody2D>().position, Quaternion.identity);
+            shootCD = 1f;
         }
+        shootCD -= Time.deltaTime;
     }
 }
