@@ -7,6 +7,7 @@ public class Enemy : MonoBehaviour
     public float speed = 1.0f;
     private Player player = null;
     private Rigidbody2D enemyrigidbody = null;
+    private UIManager uimanager;
 
     private void Awake()
 
@@ -15,6 +16,7 @@ public class Enemy : MonoBehaviour
 
         //On cherche le joueur dans la scène 
         player = FindAnyObjectByType<Player>();
+        uimanager = FindAnyObjectByType<UIManager>();
     }
     private void FixedUpdate()
     {
@@ -34,8 +36,10 @@ public class Enemy : MonoBehaviour
         }
         else if (collision.gameObject.tag == "bullet")
         {
+            uimanager.AddScore(1);
             Destroy(collision.gameObject);
             Destroy(gameObject);
+
         }
     }
 }
