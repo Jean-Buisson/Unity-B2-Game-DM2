@@ -50,7 +50,7 @@ BlendTree:
     m_DirectBlendParameter: horizontal
     m_Mirror: 0
   - serializedVersion: 2
-    m_Motion: {fileID: 7400000, guid: 80280fae7c755d042b0b1ec9d3c759da, type: 2}
+    m_Motion: {fileID: 7400000, guid: 66e9da852e5e4534282dfdedf5e1cd46, type: 2}
     m_Threshold: 0.6666667
     m_Position: {x: 0, y: 1}
     m_TimeScale: 1
@@ -58,7 +58,7 @@ BlendTree:
     m_DirectBlendParameter: horizontal
     m_Mirror: 0
   - serializedVersion: 2
-    m_Motion: {fileID: 7400000, guid: 66e9da852e5e4534282dfdedf5e1cd46, type: 2}
+    m_Motion: {fileID: 7400000, guid: 80280fae7c755d042b0b1ec9d3c759da, type: 2}
     m_Threshold: 1
     m_Position: {x: 0, y: -1}
     m_TimeScale: 1
