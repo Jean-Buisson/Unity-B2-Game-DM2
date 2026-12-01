@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 7182571963854171375}
   - component: {fileID: 4859537743402416253}
   - component: {fileID: 7852311683132292285}
+  - component: {fileID: -731804694011446820}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -83,12 +84,12 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 5907333716373255173, guid: e43b458cc68e997469e6052c850e5f80, type: 3}
+  m_Sprite: {fileID: -4367803330067377608, guid: dc8b1f0ad2c31df4cb54509d522554fd, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 12.8, y: 7.2}
+  m_Size: {x: 41.6, y: 41.6}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -108,7 +109,16 @@ MonoBehaviour:
   moveSpeed: 1
   speed: 1
   PlayerRB: {fileID: 0}
-  shoot: {fileID: 1563591006159212577, guid: fe62e7e0c05762b42a319efe4785c79d, type: 3}
+  damage: 1
+  shootUp: {fileID: 0}
+  shootDown: {fileID: 0}
+  shootLeft: {fileID: 0}
+  shootRight: {fileID: 0}
+  shootUpRight: {fileID: 0}
+  shootUpLeft: {fileID: 0}
+  shootDownRight: {fileID: 0}
+  shootDownLeft: {fileID: 0}
+  animator: {fileID: -731804694011446820}
 --- !u!114 &7852311683132292285
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -125,3 +135,25 @@ MonoBehaviour:
   isPlayer: 1
   maxHp: 2
   hitSound: {fileID: 0}
+--- !u!95 &-731804694011446820
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4424449944036346772}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 9088b4d760187a347a50504cf612e4d9, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
