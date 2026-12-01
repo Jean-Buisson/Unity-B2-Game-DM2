@@ -21,12 +21,14 @@ public class Player : MonoBehaviour
     [SerializeField] private GameObject shootUpLeft;
     [SerializeField] private GameObject shootDownRight;
     [SerializeField] private GameObject shootDownLeft;
+    public Animator animator;
     private Vector2 lastMovement;
     private float shootCD;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        animator = GetComponent<Animator>();
         moveAction = InputSystem.actions.FindAction("Move");
         runAction = InputSystem.actions.FindAction("Sprint");
         shootAction = InputSystem.actions.FindAction("Attack");
@@ -49,6 +51,7 @@ public class Player : MonoBehaviour
         if (moveValue.x > 0)
         {
             direction.x = 1;
+
         }
         if (moveValue.x < 0)
         {
@@ -62,6 +65,21 @@ public class Player : MonoBehaviour
         {
             direction.y = -1;
         }
+        if (animator != null)
+        {
+            if (direction != Vector2.zero)
+            {
+                animator.SetFloat("horizontal", direction.x);
+                animator.SetFloat("vertical", direction.y);
+                animator.SetBool("walk", true);
+
+            }
+            else
+            {
+                animator.SetBool("walk", false);
+            }
+        }
+
         PlayerRB.MovePosition(PlayerRB.position + direction * (speed * Time.fixedDeltaTime));
         if (direction != Vector2.zero)
         {
